@@ -265,6 +265,8 @@ class TemplateSelectionNode(BaseNode):
             return "适用于社会热点和公共事件分析"
         elif '突发' in template_name or '危机' in template_name:
             return "适用于突发事件和危机公关"
+        elif '课程论文' in template_name:
+            return "适用于课程论文撰写，包含摘要、引言、文献综述、研究方法、结果分析、讨论、结论与参考文献等学术章节"
         
         return "通用报告模板"
     
