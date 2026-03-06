@@ -1,0 +1,53 @@
+{
+  "name": "BettaFish (微舆) Dev Container",
+  "dockerComposeFile": "../docker-compose.yml",
+  "service": "bettafish",
+  "workspaceFolder": "/app",
+
+  // 转发应用所需的所有端口
+  "forwardPorts": [5000, 8501, 8502, 8503],
+  "portsAttributes": {
+    "5000": {
+      "label": "Flask 主应用",
+      "onAutoForward": "openBrowser"
+    },
+    "8501": {
+      "label": "InsightEngine (Streamlit)",
+      "onAutoForward": "notify"
+    },
+    "8502": {
+      "label": "MediaEngine (Streamlit)",
+      "onAutoForward": "notify"
+    },
+    "8503": {
+      "label": "QueryEngine (Streamlit)",
+      "onAutoForward": "notify"
+    }
+  },
+
+  // Codespace 启动后自动执行初始化脚本
+  "postCreateCommand": "bash /app/.devcontainer/post-create.sh",
+
+  // 推荐安装的 VSCode 扩展
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-python.black-formatter",
+        "ms-toolsai.jupyter",
+        "ms-azuretools.vscode-docker",
+        "GitHub.copilot",
+        "eamodio.gitlens"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "ms-python.black-formatter",
+        "[python]": {
+          "editor.defaultFormatter": "ms-python.black-formatter"
+        }
+      }
+    }
+  }
+}
